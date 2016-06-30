@@ -3,11 +3,11 @@
 PISKa is a Parallel Implementation of Spatial Kappa, based on 
 KaSim, a stochastic simulator for rule-based models. With PISKa you can create 'compartments' connected
 by 'links', and create 'transports' instructions among 'compartments'. This is useful when you have a non
-homogeneous space. PISKa is highly scalable due to it MPI implementation, what allow you to create many compartments and run your simulation in many cores.
+homogeneous space. PISKa is highly scalable due to its MPI implementation, which allows you to create many compartments and run your simulation in many cores.
 
 ## Installation
 
-To install follow the nexts steps:
+To install follow the next steps:
 
 As root
  
@@ -19,7 +19,7 @@ As root
 
     `apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4`
 
-* and now the nexts packages 
+* and now the next packages 
 
  `aptitude install libopenmpi1.6`
 
