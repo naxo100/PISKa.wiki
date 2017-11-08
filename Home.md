@@ -68,9 +68,9 @@ Type:
 
 for a complete list of options.
 
-##New functionality with regard to KaSim:
+## New functionality with regard to KaSim:
 
-###Compartment: 
+### Compartment: 
 To create a compartment of name 'compartmentA' and volume 1 we write:
 
 `%compartment: 'compartmentA' 1`
@@ -80,7 +80,7 @@ and a matrix of 4x4 and each compartment of volume 1.5
 `%compartment: 'compartmentA' [4][4] 1.5`
 
 
-###Link:
+### Link:
 The link is the connection among compartment, it can be unidirectional or bidirectional. To set an unidirectional link among two compartments we write
 
 `%link: 'link_name' 'compartmentA' -> 'compartmentB' $ 1`
@@ -93,7 +93,7 @@ where agents in both compartment can move in any direction.
 
 *The unit of time is defined in the model by the rates, it can be seconds, weeks, years, etc.
 
-###Transport:
+### Transport:
 The transport defines a rate of agents per unit of time traveling in a link. To set a rate of 1.3 to agent 'agentA()' in a link called 'link_name' we write
 
 `%transport: 'link_name' agentA() @ 1.3`
@@ -106,7 +106,7 @@ and if we want to move joints or separated agents we write
 
 where agentA will move with any agent join to it and agentB will separate and move alone. If you don't use the <move-join/free> option, by default is <move-join> (CHECK)
 
-###Use:
+### Use:
 The use instruction is to define the compartment that will be used, and set the initial conditions of it. If we want to initialize a compartment we write
 
     %use: 'compartmentA'
@@ -123,7 +123,7 @@ If the agents are initialized with no states in its sites, the default state wil
 will create 300 agent 'person' in state 'S', the first define state.
 
 
-###Precompiled binaries files
+### Precompiled binaries files
 PISKa is able to create precompiled files to run faster simulations, saving time in system initialization. In this way you create a precompiled file, then load this file and change only parameters of interest. To create a precompiled file you should use the `-make-sim` option, and to load `-load-sim`.
 example:
 
@@ -137,7 +137,7 @@ in this way the system will not initialize again, saving that time. Using this o
 
 `mpirun -n 2 PISKa -t 1000 -p 1000 -sync-t 1 -load-sim precomp_file.out -i parameters.cka`
 
-###Fixed rates in rules
+### Fixed rates in rules
 If you want to fix a rate, ie, you don't want it depends on the volume of a compartment, you use `@*`, for instance
 
 `'ruleName' agentA(),agentB() -> agentC() @* 1.5`
@@ -147,21 +147,21 @@ will fix the rate of this rule at 1.5, independently of the size of compartment.
 ##Kappa Syntax
 The next information is available in KaSim/Kappa documentation, but we put here a brief resume to a fast implementation of a model in PISKa.
 
-###Agent
+### Agent
 We define an agent in the following way
 
 `%agent: AgentName(site1~STATE1~STATE2, site2~STATE1, site3)`
 
 that mean the agent 'AgentName' has 3 sites, the first site is called 'site1' and has 2 possibles states, STATE1 and STATE2. Equal to site2. The third site 'site3' has no states.
 
-###Agents binding
+### Agents binding
 We can joint two agents, binding by a site, in the following way
 
 `agentA(s~T, c!1), agentB(s~U, d!1)`
 
 that means that agentA and agentB are binding each other by the c and d site respectively. The sign ! and it consecutive number makes the binding.
   
-###Rules
+### Rules
 The rules are what governs the agents interactions. A rules syntaxs is given by
 
 `'ruleName' agentA(),agentB() -> agentC() @ 1.5`
@@ -180,7 +180,7 @@ is equal to
 
 so you don't have to define two operations.
 
-###Variables
+### Variables
 We can define some variables in the following way
 
 `%var: 'varName' 50`
@@ -191,7 +191,7 @@ which is the same to varName=50. We can also do something like
 
 where we are defining agentNumberA equals to the number of agents with name agentA.
 
-###Observable
+### Observable
 We can define the output of our simulation in the following way
 
 `%obs: 'varOutName' agentA(c~S)`
@@ -203,7 +203,7 @@ this will show in a column the numbers of agents with name agentA and site c in 
 
 and it will display two columns with the respective number of agents in its respective states.
 
-###Perturbation language (Modifications, kind of scripting)
+### Perturbation language (Modifications, kind of scripting)
 
 `%mod:` 
 
@@ -216,7 +216,7 @@ http://www.kappalanguage.org/syntax.html
 
 and you can also read the KaSim manual [here in pdf](https://github.com/Kappa-Dev/KaSim/releases/download/v3.5-190914/KaSim_manual_3_5.pdf) or [here in html](http://dev.executableknowledge.org/docs/KaSim-manual-master/KaSim_manual.htm).
 
-##Example
+## Example
 Here we present a little and simple example of PISKa. It represent how an infection is spread in a population, with no control. This is a incomplete model, but it useful to understand how to implement something in PISKa. For a complete model visit the folder [PISKa/models/predator/](https://github.com/naxo100/PISKa/tree/master/models/predator) in the source code.
 
     #We create 2 cities, the first with volume 1 and the second with volume 2
@@ -261,7 +261,7 @@ Now to run this simulation we execute:
 
 where -n 2 is the number of cities (and processors where it will run), -i is the input file that we called, in this case, 'simple_example.cka', -t 100 is the simulation time, -p 100 are the points that will be saved in the output file and -sync-t 1 is the synchronization time among compartments.
 
-##ERRORS
+## ERRORS
 ExceptionDefn.Semantics_Error(_, "Rule name Transport 1 superman() at 1.393503 (2,1) is already used") 
 If this happens, the agent traveling by the link will be destroyed, so now there is one less agent. Should be fixed.
 
