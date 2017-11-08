@@ -144,7 +144,7 @@ If you want to fix a rate, ie, you don't want it depends on the volume of a comp
 
 will fix the rate of this rule at 1.5, independently of the size of compartment.
 
-##Kappa Syntax
+## Kappa Syntax
 The next information is available in KaSim/Kappa documentation, but we put here a brief resume to a fast implementation of a model in PISKa.
 
 ### Agent
